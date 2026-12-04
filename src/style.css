@@ -1,0 +1,14 @@
+.tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.q-item { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.q-item .q-text { font-weight: 600; white-space: pre-wrap; }
+.q-item ol { margin: 4px 0 0; padding-left: 22px; }
+.q-item li.correct { color: var(--ok); font-weight: 600; }
+.choice-row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; margin-bottom: 6px; }
+.choice-row input[type="radio"] { width: 18px; height: 18px; }
+.take-q { margin-bottom: 18px; }
+.take-q .q-text { font-weight: 600; margin-bottom: 6px; white-space: pre-wrap; }
+.take-q label.opt { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; color: var(--text); font-size: 15px; cursor: pointer; }
+.take-q label.opt:has(input:checked) { border-color: var(--accent); background: var(--surface-2); }
+.take-q.unanswered { outline: 2px solid var(--warn); outline-offset: 6px; border-radius: 4px; }
+.result-q { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.result-q:last-child { border-bottom: 0; }

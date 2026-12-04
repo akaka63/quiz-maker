@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小テスト作成・受験</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/base.css">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="app-header"><h1>小テスト作成・受験</h1></header>
+<main>
+  <div class="tabs">
+    <button id="tabEdit" class="active">問題の作成</button>
+    <button id="tabTake">受験</button>
+    <button id="tabResult" disabled>結果</button>
+  </div>
+
+  <!-- 作成画面 -->
+  <section id="viewEdit" class="grid-2">
+    <div class="card">
+      <h2 id="formTitle">問題を追加</h2>
+      <div class="field"><label for="qText">問題文</label><textarea id="qText" rows="3"></textarea></div>
+      <label>選択肢（正解をラジオボタンで選択）</label>
+      <div id="choices"></div>
+      <div class="row" style="margin-bottom:12px"><button id="addChoice" class="small">＋ 選択肢を追加</button></div>
+      <p id="formError" class="notice ng" hidden></p>
+      <div class="row">
+        <button id="saveQ" class="primary">追加する</button>
+        <button id="cancelEdit" hidden>キャンセル</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row between" style="margin-bottom:8px"><h2 style="margin:0">問題一覧 <span id="qCount" class="badge"></span></h2></div>
+      <div id="qList"></div>
+    </div>
+  </section>
+
+  <!-- 受験画面 -->
+  <section id="viewTake" class="card" hidden>
+    <div class="row between" style="margin-bottom:12px">
+      <h2 style="margin:0" id="takeTitle">受験</h2>
+      <span class="muted small" id="takeProgress"></span>
+    </div>
+    <div id="takeList"></div>
+    <p id="takeWarn" class="notice warn" hidden></p>
+    <div class="row"><button id="submit" class="primary">採点する</button></div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="viewResult" hidden>
+    <div class="card">
+      <div class="muted small">得点</div>
+      <div class="big-number" id="score"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="retryAll" class="primary">全問を再受験</button>
+        <button id="retryWrong">誤答だけ再受験</button>
+        <button id="backEdit">問題の編集に戻る</button>
+      </div>
+    </div>
+    <div class="card"><h2>誤答した問題</h2><div id="wrongList"></div></div>
+    <div class="card"><h2>問題ごとの正誤</h2><div id="allList"></div></div>
+  </section>
+</main>
+<p class="memory-note">問題と回答はこのタブのメモリにだけ保持され、再読み込みすると消えます。</p>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
