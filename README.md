@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/akaka63/quiz-maker/actions/workflows/ci.yml/badge.svg)](https://github.com/akaka63/quiz-maker/actions/workflows/ci.yml)
 
+**デモ：** https://akaka63.github.io/quiz-maker/
+
 作成した選択式の問題を、その場で解いて復習するためのアプリです。
 インストール・ログイン不要で、PC・スマートフォンのブラウザで動きます。
 
