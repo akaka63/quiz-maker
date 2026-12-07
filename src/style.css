@@ -12,3 +12,14 @@
 .take-q.unanswered { outline: 2px solid var(--warn); outline-offset: 6px; border-radius: 4px; }
 .result-q { padding: 10px 0; border-bottom: 1px solid var(--border); }
 .result-q:last-child { border-bottom: 0; }
+
+:root[data-theme="light"] { color-scheme: light; --bg: #fff4ed; --surface: #fffcf8; --surface-2: #f8e9df; --text: #372920; --muted: #645349; --border: #e7d4c7; --accent: #984928; --accent-text: #fff; --radius: 13px; }
+header.app-header { position: relative; display:flex; justify-content:space-between; align-items:center; max-width:1170px; margin:18px auto 0; padding:20px clamp(15px,3vw,32px); border:1px solid var(--border); border-radius:15px; background: linear-gradient(120deg,var(--surface),var(--surface-2)); box-shadow:var(--shadow); }
+header.app-header h1 { font-size:clamp(1.3rem,3vw,2rem); line-height:1.22; letter-spacing:-.03em; }
+header.app-header p { margin:6px 0 0; color:var(--muted); font-size:.9rem; }
+header.app-header a { color:var(--text); border:1px solid var(--border); padding:6px 10px; border-radius:9px; text-decoration:none; font-size:.85rem; }
+.card { min-width:0; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(max-width:1201px){header.app-header{margin-inline:16px}}
+@media(max-width:520px){header.app-header{align-items:start;margin-top:12px}main{padding-top:12px}header.app-header p{font-size:.83rem}}
+#viewTake{max-width:800px;margin-inline:auto}.take-options{padding:8px 0;margin-top:10px}#answerMeter{width:100%;height:10px;accent-color:var(--accent);margin:8px 0 15px}#viewEdit .card:first-child{border-top:3px solid #cf8e70}.take-q{border-radius:10px}

@@ -151,6 +151,12 @@ $('qList').addEventListener('click', e => {
 function startTake(ids: number[]): void {
   takeIds = ids.filter(id => questions.some(q => q.id === id));
   if (!takeIds.length) return;
+  if ($<HTMLInputElement>('shuffleQuestions').checked) {
+    for (let i = takeIds.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [takeIds[i], takeIds[j]] = [takeIds[j], takeIds[i]];
+    }
+  }
   answers = {};
   confirmedUnanswered = false;
   $('takeTitle').textContent = takeIds.length < questions.length ? '誤答の再受験' : '受験';
@@ -166,6 +172,9 @@ function startTake(ids: number[]): void {
   show('Take');
 }
 function updateProgress(): void {
+  const meter = $<HTMLProgressElement>('answerMeter');
+  meter.max = takeIds.length || 1;
+  meter.value = Object.keys(answers).length;
   $('takeProgress').textContent = `回答済み ${Object.keys(answers).length} / ${takeIds.length}`;
 }
 $('takeList').addEventListener('change', e => {
